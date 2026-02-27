@@ -1,0 +1,145 @@
+:root{
+  --bg:#0b0d12;
+  --panel:#101522;
+  --text:#e9eefc;
+  --muted:#aab3cc;
+  --line:rgba(255,255,255,.12);
+  --accent:#79a6ff;
+  --accent2:#6ef3c5;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; background: radial-gradient(1200px 600px at 20% 10%, rgba(121,166,255,.22), transparent 55%),
+                              radial-gradient(900px 520px at 80% 20%, rgba(110,243,197,.14), transparent 60%),
+                              var(--bg);
+           color:var(--text);
+           font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+           line-height:1.65;
+}
+
+a{ color:inherit; text-decoration:none; }
+.container{ width:min(1040px, 92vw); margin:0 auto; }
+
+.site-header{
+  position:sticky; top:0;
+  backdrop-filter: blur(10px);
+  background: rgba(11,13,18,.65);
+  border-bottom:1px solid var(--line);
+  z-index: 10;
+}
+.header-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 0;
+}
+.brand{ display:flex; gap:10px; align-items:center; }
+.brand-mark{
+  width:36px; height:36px; border-radius:12px;
+  display:grid; place-items:center;
+  background: linear-gradient(135deg, rgba(121,166,255,.95), rgba(110,243,197,.85));
+  color:#07101b; font-weight:800;
+  box-shadow: var(--shadow);
+}
+.brand-name{ font-weight:700; letter-spacing:.2px; }
+
+.nav{ display:flex; gap:14px; }
+.nav-link{
+  padding:8px 10px; border-radius:12px;
+  color: var(--muted);
+  border:1px solid transparent;
+}
+.nav-link:hover{ color:var(--text); border-color: var(--line); }
+.nav-link.is-active{ color:var(--text); border-color: rgba(121,166,255,.45); background: rgba(121,166,255,.08); }
+
+.hero{ padding:56px 0 28px; }
+.eyebrow{ margin:0 0 10px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; font-size:12px; }
+.hero-title{ margin:0; font-size: clamp(30px, 3.8vw, 54px); letter-spacing:.2px; }
+.hero-sub{ margin:12px 0 0; color:var(--muted); max-width: 60ch; }
+
+.hero-cards{
+  margin-top:26px;
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:14px;
+}
+.card{
+  background: linear-gradient(180deg, rgba(16,21,34,.9), rgba(16,21,34,.7));
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px 16px 14px;
+  box-shadow: var(--shadow);
+}
+.card-title{ margin:0 0 6px; font-size:14px; color:var(--muted); }
+.card-text{ margin:0; font-size:16px; }
+
+.section{ padding:34px 0 50px; }
+.section-title{ margin:0 0 10px; font-size:18px; }
+.section-text{ margin:0; color:var(--muted); max-width: 75ch; }
+.note{ margin-top:14px; color: rgba(170,179,204,.9); font-size:13px; }
+
+.page-title{ margin:0; font-size:28px; }
+.page-sub{ margin:6px 0 0; color:var(--muted); }
+
+.panel{
+  margin-top:18px;
+  background: rgba(16,21,34,.82);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  box-shadow: var(--shadow);
+}
+
+.profile{
+  width:100%;
+  border-collapse: collapse;
+}
+.profile th, .profile td{
+  padding:12px 10px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  vertical-align: top;
+}
+.profile th{
+  width: 180px;
+  color: var(--muted);
+  text-align:left;
+  font-weight: 600;
+}
+.divider{ height:1px; background: rgba(255,255,255,.10); margin:16px 0; }
+
+.list{ margin:0; padding-left:18px; color: var(--muted); }
+.cta-row{ margin-top:18px; display:flex; gap:10px; }
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 14px;
+  border-radius:14px;
+  background: linear-gradient(135deg, rgba(121,166,255,.95), rgba(110,243,197,.85));
+  color:#07101b;
+  font-weight:800;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow: var(--shadow);
+}
+.btn:hover{ transform: translateY(-1px); }
+.btn.ghost{
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.site-footer{
+  border-top:1px solid var(--line);
+  background: rgba(11,13,18,.7);
+}
+.footer-inner{
+  padding:16px 0;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:14px;
+  color: var(--muted);
+}
+.footer-meta{ font-size: 12px; }
+
+@media (max-width: 860px){
+  .hero-cards{ grid-template-columns: 1fr; }
+  .profile th{ width: 140px; }
+  .footer-inner{ flex-direction: column; align-items:flex-start; }
+}
